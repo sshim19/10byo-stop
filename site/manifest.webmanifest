@@ -1,1 +1,1 @@
-{"name":"10秒ストップ","short_name":"10秒ストップ","start_url":".","display":"standalone","background_color":"#0f172a","theme_color":"#0f172a","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{"background_color":"#0f172a","display":"standalone","icons":[{"sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"name":"しこみ秒","short_name":"しこみ秒","start_url":".","theme_color":"#0f172a"}
