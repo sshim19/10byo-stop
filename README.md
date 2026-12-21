@@ -6,4 +6,4 @@
 遊ぶ：https://sshim19.github.io/10byo-stop/ （GitHub Pages有効化後）
 
 構成は ai-purpose-org `games/` のテンプレート踏襲：`DESIGN.md`＋`check/`＋`site/`＋`logic.test.mjs`＋`sample/`。
-サーバーなし・外部送信なしの静的サイトです。`site/` をそのまま公開してください。
+サーバーなし・外部送信なしの静的サイトです。公開は `.github/workflows/pages.yml` が `site/` だけを GitHub Pages へ出す形で、リポジトリの Settings → Pages → Source は「GitHub Actions」を選んでください（Deploy from a branch では `site/` を指定できません）。
