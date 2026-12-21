@@ -1,20 +1,42 @@
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc}
-main{max-width:480px;margin:0 auto;padding:24px 20px 48px;text-align:center}
-h1{font-size:34px;margin:12px 0 4px}.sub{color:#94a3b8;margin:0 0 20px}
-.target{font-size:60px;font-weight:800;margin:14px 0}.target small{font-size:22px;color:#94a3b8}
-.pad{width:100%;height:42vh;min-height:280px;border:0;border-radius:28px;font-size:28px;font-weight:800;cursor:pointer;background:#1e293b;color:#f8fafc;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc}
+/* スマホでスクロールせずに遊べるよう、画面の高さいっぱいの一画面レイアウトにする。
+   タップ面（.pad）と予測ボタン（.predrow）が残りの高さを吸収するので、
+   開始・プレイ・結果のどの画面でもはみ出さない。極端に低い画面では従来どおりスクロールできる。 */
+main{max-width:480px;height:100vh;height:100dvh;margin:0 auto;padding:14px 18px calc(12px + env(safe-area-inset-bottom));text-align:center;display:flex;flex-direction:column;justify-content:center;justify-content:safe center}
+main>*{flex-shrink:0}
+h1{font-size:30px;margin:2px 0}.sub{color:#94a3b8;margin:0 0 10px}
+.target{font-size:52px;font-weight:800;margin:6px 0;line-height:1.15}.target small{font-size:20px;color:#94a3b8}
+.pad{width:100%;flex:1 1 auto;min-height:150px;border:0;border-radius:28px;font-size:26px;font-weight:800;cursor:pointer;background:#1e293b;color:#f8fafc;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .pad.running{background:#7c2d12}
-.marks{font-size:34px;letter-spacing:6px;margin:14px 0;min-height:44px}
-button.act{width:100%;padding:16px;margin:8px 0;border:0;border-radius:16px;font-size:18px;font-weight:700;background:#f59e0b;color:#111827;cursor:pointer}
+.marks{font-size:28px;letter-spacing:6px;margin:6px 0;min-height:36px;line-height:1.3}
+button.act{width:100%;padding:13px;margin:5px 0;border:0;border-radius:16px;font-size:17px;font-weight:700;background:#f59e0b;color:#111827;cursor:pointer;touch-action:manipulation}
 button.ghost{background:#1e293b;color:#f8fafc}
-input[type=text],input:not([type]){width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#020617;color:#f8fafc;font-size:16px;margin:8px 0}
-input[type=range]{width:100%;height:44px;accent-color:#f59e0b}
-.note{color:#94a3b8;font-size:14px;line-height:1.7}
-.warn{color:#fbbf24;font-size:14px;line-height:1.6}
-.big{font-size:22px;font-weight:700;margin:10px 0}
-.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
-.chip{padding:12px 14px;border:0;border-radius:999px;background:#1e293b;color:#f8fafc;font-size:15px;font-weight:700;cursor:pointer}
-.predrow{display:flex;gap:10px;margin:16px 0}
-.pred{flex:1;padding:26px 6px;border:0;border-radius:20px;background:#1e293b;color:#f8fafc;font-size:17px;font-weight:800;line-height:1.5;cursor:pointer;touch-action:manipulation}
+input[type=text],input:not([type]){width:100%;padding:11px;border-radius:12px;border:1px solid #334155;background:#020617;color:#f8fafc;font-size:16px;margin:5px 0}
+input[type=range]{width:100%;height:36px;accent-color:#f59e0b;margin:0}
+.note{color:#94a3b8;font-size:14px;line-height:1.55;margin:6px 0}
+.warn{color:#fbbf24;font-size:14px;line-height:1.55;margin:6px 0}
+.big{font-size:20px;font-weight:700;margin:6px 0}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0}
+.chip{padding:10px 13px;border:0;border-radius:999px;background:#1e293b;color:#f8fafc;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.predrow{display:flex;gap:10px;margin:10px 0;flex:1 1 auto;min-height:150px}
+.pred{flex:1;padding:20px 6px;border:0;border-radius:20px;background:#1e293b;color:#f8fafc;font-size:17px;font-weight:800;line-height:1.5;cursor:pointer;touch-action:manipulation}
 .pred:active{background:#f59e0b;color:#111827}
-.rrow{display:flex;justify-content:space-between;padding:10px 14px;margin:6px 0;border-radius:12px;background:#1e293b;font-size:15px}
+.rrow{display:flex;justify-content:space-between;padding:8px 12px;margin:4px 0;border-radius:12px;background:#1e293b;font-size:15px}
+/* ブラウザのバーで表示高さが小さいスマホでも一画面に収まるよう、低い画面では詰める。
+   結果の大きな印は各回の行にも出ているので、低い画面では省く。 */
+@media (max-height:780px){
+main{padding:10px 16px calc(8px + env(safe-area-inset-bottom))}
+h1{font-size:24px;margin:0}.sub{font-size:14px;margin:0 0 6px}
+.target{font-size:38px;margin:2px 0}.target small{font-size:16px}
+.pad{min-height:110px;font-size:22px}
+.marks{font-size:20px;margin:3px 0;min-height:24px}
+.result-marks{display:none}
+button.act{padding:10px;margin:4px 0;font-size:16px}
+input[type=text],input:not([type]){padding:8px;margin:4px 0}
+input[type=range]{height:30px}
+.note,.warn{font-size:13px;line-height:1.45;margin:4px 0}
+.big{font-size:18px;margin:3px 0}
+.chip{padding:8px 11px}
+.predrow{min-height:110px;margin:6px 0}
+.rrow{padding:6px 10px;margin:3px 0;font-size:14px}
+}
