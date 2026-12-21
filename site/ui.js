@@ -140,7 +140,7 @@ function renderResult() {
    <div class="target">${s.total}<small> 点</small></div>
    <p class="big">「${titleFor(s.total)}」</p>
    ${verdict}
-   <div class="marks">${errors.map(mark).join(' ')}</div>
+   <div class="marks result-marks">${errors.map(mark).join(' ')}</div>
    ${rows}
    <p class="note">内訳：最終回の近さ ${s.base}点 ＋ 自己予測 ${s.hits}/3的中 ${s.predBonus}点 ＋ 寄せ具合 ${s.convergeBonus}点<br>
    仕込まれていたのは ${fmt(target)}秒でした。</p>
